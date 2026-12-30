@@ -15,7 +15,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -24,6 +25,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Optional;
 
 // Rather complex: combine the function of leaves, logs, and cobblestone walls.
 
@@ -71,7 +74,8 @@ public class SmallLogBlock extends BareSmallLogBlock {
 			// From LeavesBlock itself
 			InvokerLeavesBlock.callMakeDrippingWaterParticles(level, pos, random, belowState, below);
 			//noinspection ReferenceToMixin
-			((InvokerLeavesBlock) this.leaves).getAmbientLeavesBlockSoundPlayer().playAmbientLeavesSounds(level, pos, this, random);
+			Optional<AmbientLeavesBlockSoundPlayer> sound = ((InvokerLeavesBlock) this.leaves).getAmbientLeavesBlockSoundPlayer();
+			sound.ifPresent(s -> s.playAmbientLeavesSounds(level, pos, this, random));
 
 			// Moved into FallingParticlesLeavesBlock (which calls super first)
 			//noinspection ReferenceToMixin
@@ -88,8 +92,11 @@ public class SmallLogBlock extends BareSmallLogBlock {
 				held.shrink(1);
 			}
 
-			SoundType sounds = leaves.defaultBlockState().getSoundType();
-			level.playSound(player, pos, sounds.getPlaceSound(), SoundSource.BLOCKS, (sounds.getVolume() + 1.0F) / 2.0F, sounds.getPitch() * 0.8F);
+			BlockSoundSet sounds = leaves.defaultBlockState().getSounds(level);
+			if(sounds.placeSound().isPresent()) {
+				level.playSound(player, pos, sounds.placeSound().get(), SoundSource.BLOCKS, (sounds.volume() + 1.0F) / 2.0F, sounds.pitch() * 0.8F);
+
+			}
 
 			BlockState previous = state;
 

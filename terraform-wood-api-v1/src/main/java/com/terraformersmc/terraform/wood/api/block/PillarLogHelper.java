@@ -3,7 +3,7 @@ package com.terraformersmc.terraform.wood.api.block;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -25,7 +25,7 @@ public final class PillarLogHelper {
 		return BlockBehaviour.Properties.of()
 				.mapColor(color)
 				.strength(2.0F)
-				.sound(SoundType.WOOD)
+				.sound(BlockSoundSets.WOOD)
 				.ignitedByLava();
 	}
 
@@ -41,7 +41,7 @@ public final class PillarLogHelper {
 		return BlockBehaviour.Properties.of()
 				.mapColor((state) -> Direction.Axis.Y.equals(state.getValue(RotatedPillarBlock.AXIS)) ? wood : bark)
 				.strength(2.0F)
-				.sound(SoundType.WOOD)
+				.sound(BlockSoundSets.WOOD)
 				.ignitedByLava();
 	}
 
@@ -72,7 +72,7 @@ public final class PillarLogHelper {
 								}
 				)
 				.strength(2.0F)
-				.sound(SoundType.WOOD)
+				.sound(BlockSoundSets.WOOD)
 				.ignitedByLava();
 	}
 
@@ -91,7 +91,7 @@ public final class PillarLogHelper {
 		return BlockBehaviour.Properties.of()
 				.mapColor((state) -> state.getValue(SmallLogBlock.HAS_LEAVES) ? leaves.defaultMapColor() : color)
 				.strength(2.0F)
-				.sound(SoundType.WOOD)
+				.sound(BlockSoundSets.WOOD)
 				.ignitedByLava();
 	}
 
@@ -111,7 +111,7 @@ public final class PillarLogHelper {
 		return BlockBehaviour.Properties.of()
 				.mapColor((state) -> state.getValue(SmallLogBlock.HAS_LEAVES) ? leaves.defaultMapColor() : state.getValue(SmallLogBlock.UP) ? wood : bark)
 				.strength(2.0F)
-				.sound(SoundType.WOOD)
+				.sound(BlockSoundSets.WOOD)
 				.ignitedByLava();
 	}
 
@@ -126,7 +126,7 @@ public final class PillarLogHelper {
 		return BlockBehaviour.Properties.of()
 				.mapColor(color)
 				.strength(2.0F)
-				.sound(SoundType.STEM);
+				.sound(BlockSoundSets.STEM);
 	}
 
 	/**
@@ -141,7 +141,7 @@ public final class PillarLogHelper {
 		return BlockBehaviour.Properties.of()
 				.mapColor((state) -> Direction.Axis.Y.equals(state.getValue(RotatedPillarBlock.AXIS)) ? wood : bark)
 				.strength(2.0F)
-				.sound(SoundType.STEM);
+				.sound(BlockSoundSets.STEM);
 	}
 
 	/**
@@ -171,6 +171,6 @@ public final class PillarLogHelper {
 								}
 				)
 				.strength(2.0F)
-				.sound(SoundType.STEM);
+				.sound(BlockSoundSets.STEM);
 	}
 }

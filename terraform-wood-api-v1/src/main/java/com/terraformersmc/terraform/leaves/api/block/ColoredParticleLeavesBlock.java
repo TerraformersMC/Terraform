@@ -9,6 +9,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.FallingParticlesLeavesBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 
+import java.util.Optional;
+
 /**
  * This leaves block provides an easy way to implement non-tinted colored leaves with non-tinted colored particles.
  * (F.e. like vanilla Cherry leaves.)
@@ -24,13 +26,25 @@ public class ColoredParticleLeavesBlock extends FallingParticlesLeavesBlock {
 	 *
 	 * @param leafParticleChance The relative frequency of falling leaf particles emitted by the block
 	 * @param blockColor The RGB color of falling leaf particles emitted by the block
+	 * @param ambientLeavesBlockSoundPlayer The desired ambient leaves block sound player (optional)
+	 * @param properties The block properties
+	 */
+	public ColoredParticleLeavesBlock(float leafParticleChance, int blockColor, Optional<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, Properties properties) {
+		super(leafParticleChance, ambientLeavesBlockSoundPlayer, properties);
+
+		this.leafParticleColor = blockColor;
+	}
+
+	/**
+	 * Instantiate or extend this class as desired to create a non-tinted leaves block with colored particles the old way.
+	 *
+	 * @param leafParticleChance The relative frequency of falling leaf particles emitted by the block
+	 * @param blockColor The RGB color of falling leaf particles emitted by the block
 	 * @param ambientLeavesBlockSoundPlayer The desired ambient leaves block sound player
 	 * @param properties The block properties
 	 */
 	public ColoredParticleLeavesBlock(float leafParticleChance, int blockColor, AmbientLeavesBlockSoundPlayer ambientLeavesBlockSoundPlayer, Properties properties) {
-		super(leafParticleChance, ambientLeavesBlockSoundPlayer, properties);
-
-		this.leafParticleColor = blockColor;
+		this(leafParticleChance, blockColor, Optional.of(ambientLeavesBlockSoundPlayer), properties);
 	}
 
 	@Override

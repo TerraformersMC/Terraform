@@ -10,6 +10,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
+import java.util.Optional;
+
 @Mixin(LeavesBlock.class)
 public interface InvokerLeavesBlock {
 	@Invoker
@@ -18,5 +20,5 @@ public interface InvokerLeavesBlock {
 	}
 
 	@Accessor
-	AmbientLeavesBlockSoundPlayer getAmbientLeavesBlockSoundPlayer();;
+	Optional<AmbientLeavesBlockSoundPlayer> getAmbientLeavesBlockSoundPlayer();
 }

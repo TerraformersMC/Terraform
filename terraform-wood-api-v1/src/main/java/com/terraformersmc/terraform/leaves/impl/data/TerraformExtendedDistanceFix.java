@@ -36,11 +36,11 @@ public class TerraformExtendedDistanceFix extends DataFix {
 					.asString(Integer.toString(ExtendedLeavesBlock.MAX_TOTAL_DISTANCE)));
 
 			propertiesDynamic = propertiesDynamic.set("distance",
-					propertiesDynamic.createString(Integer.toString(Mth.clamp(
+					propertiesDynamic.createString(Integer.toString(Math.clamp(
 							totalDistance, 1, LeavesBlock.DECAY_DISTANCE))));
 
 			propertiesDynamic = propertiesDynamic.set("extended_distance",
-					propertiesDynamic.createString(Integer.toString(Mth.clamp(
+					propertiesDynamic.createString(Integer.toString(Math.clamp(
 							totalDistance - LeavesBlock.DECAY_DISTANCE, 0, ExtendedLeavesBlock.MAX_EXTENDED_DISTANCE))));
 
 			return propertiesDynamic;

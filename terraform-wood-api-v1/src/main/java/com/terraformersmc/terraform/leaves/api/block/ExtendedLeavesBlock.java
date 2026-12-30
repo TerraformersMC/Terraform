@@ -65,10 +65,10 @@ public class ExtendedLeavesBlock extends FallingParticlesLeavesBlock {
 	 * @param leafParticleOptions Optional {@link ParticleOptions} to use instead of biome tinted falling leaf particles
 	 * @param opti Whether to enable the opti-leaves feature
 	 * @param transparent Whether to allow light to pass freely through the block
-	 * @param ambientLeavesBlockSoundPlayer The desired ambient leaves block sound player
+	 * @param ambientLeavesBlockSoundPlayer The desired ambient leaves block sound player (optional)
 	 * @param properties The block properties
 	 */
-	public ExtendedLeavesBlock(float leafParticleChance, Optional<ParticleOptions> leafParticleOptions, boolean opti, boolean transparent, AmbientLeavesBlockSoundPlayer ambientLeavesBlockSoundPlayer, BlockBehaviour.Properties properties) {
+	public ExtendedLeavesBlock(float leafParticleChance, Optional<ParticleOptions> leafParticleOptions, boolean opti, boolean transparent, Optional<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, BlockBehaviour.Properties properties) {
 		super(leafParticleChance, ambientLeavesBlockSoundPlayer, properties);
 
 		this.leafParticleOptions = leafParticleOptions;
@@ -76,10 +76,24 @@ public class ExtendedLeavesBlock extends FallingParticlesLeavesBlock {
 		this.transparent = transparent;
 
 		this.registerDefaultState(this.stateDefinition.any()
-				.setValue(DISTANCE, DECAY_DISTANCE)
-				.setValue(EXTENDED_DISTANCE, MAX_EXTENDED_DISTANCE)
-				.setValue(PERSISTENT, false)
-				.setValue(WATERLOGGED, false));
+			.setValue(DISTANCE, DECAY_DISTANCE)
+			.setValue(EXTENDED_DISTANCE, MAX_EXTENDED_DISTANCE)
+			.setValue(PERSISTENT, false)
+			.setValue(WATERLOGGED, false));
+	}
+
+	/**
+	 * Full options constructor for Terraform ExtendedLeaves. The old way.
+	 *
+	 * @param leafParticleChance The relative likelihood of each leaf block spawning leaf particles
+	 * @param leafParticleOptions Optional {@link ParticleOptions} to use instead of biome tinted falling leaf particles
+	 * @param opti Whether to enable the opti-leaves feature
+	 * @param transparent Whether to allow light to pass freely through the block
+	 * @param ambientLeavesBlockSoundPlayer The desired ambient leaves block sound player
+	 * @param properties The block properties
+	 */
+	public ExtendedLeavesBlock(float leafParticleChance, Optional<ParticleOptions> leafParticleOptions, boolean opti, boolean transparent, AmbientLeavesBlockSoundPlayer ambientLeavesBlockSoundPlayer, BlockBehaviour.Properties properties) {
+		this(leafParticleChance, leafParticleOptions, opti, transparent, Optional.of(ambientLeavesBlockSoundPlayer), properties);
 	}
 
 	/**
