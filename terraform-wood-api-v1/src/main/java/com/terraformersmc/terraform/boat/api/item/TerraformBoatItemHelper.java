@@ -86,17 +86,17 @@ public final class TerraformBoatItemHelper {
 	}
 
 	/**
-	 * Registers a vanilla {@link net.minecraft.core.dispenser.BoatDispenseItemBehavior boat dispenser behavior}
-	 * for the provided {@linkplain ItemLike item} and
-	 * {@linkplain net.minecraft.world.entity.vehicle.boat.Boat boat entity}.
+	 * @deprecated As of Minecraft 26.4, dispenser behavior is defined through the
+	 * {@code minecraft:dispense_behavior} data component.
 	 * <p/>
+	 * See <a href="https://www.minecraft.net/de-de/article/minecraft-java-edition-26-4#:~:text=water%20in%20front%20of%20the%20Dispenser-,The%20entity%20type%20is%20determined%20by%20the%20minecraft%3Aentity_data%20component%20of%20the%20item,-%2C%20and%20needs%20to%20be%20a%20Boat">Minecraft 26.4 changelog</a>
+	 * <p/>
+	 * Use {@code properties.dispensed(DispenseBehaviorIds.BOAT)} instead.
 	 * This registration is performed automatically by the {@linkplain TerraformBoatItemHelper#registerBoatItem}
 	 * methods of this class.
-	 *
-	 * @param item The item for which to register the dispenser behavior
-	 * @param boatEntity The boat entity which should be dispensed
 	 */
+	@Deprecated(since = "20.0.0-alpha.1", forRemoval = true)
 	public static void registerBoatDispenseItemBehavior(ItemLike item, EntityType<? extends AbstractBoat> boatEntity) {
-		TerraformBoatItemHelperImpl.registerBoatDispenseItemBehavior(item, boatEntity);
+		//TerraformBoatItemHelperImpl.registerBoatDispenseItemBehavior(item, boatEntity);
 	}
 }

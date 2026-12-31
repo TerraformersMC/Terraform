@@ -93,10 +93,9 @@ public class SmallLogBlock extends BareSmallLogBlock {
 			}
 
 			BlockSoundSet sounds = leaves.defaultBlockState().getSounds(level);
-			if(sounds.placeSound().isPresent()) {
-				level.playSound(player, pos, sounds.placeSound().get(), SoundSource.BLOCKS, (sounds.volume() + 1.0F) / 2.0F, sounds.pitch() * 0.8F);
-
-			}
+			sounds.placeSound().ifPresent(
+				s -> level.playSound(player, pos, s, SoundSource.BLOCKS, (sounds.volume() + 1.0F) / 2.0F, sounds.pitch() * 0.8F)
+			);
 
 			BlockState previous = state;
 
