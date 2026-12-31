@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
@@ -55,10 +56,10 @@ public class TerraformWoodTest implements ModInitializer {
 		// Signs
 		WoodType customSignWoodType = TerraformSignBlockHelper.registerDefaultWoodType(Identifier.fromNamespaceAndPath(MOD_ID, "custom"));
 
-		StandingSignBlock sign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_SIGN_ID, properties -> new StandingSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).sound(SoundType.ANVIL));
-		WallSignBlock wallSign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_WALL_SIGN_ID, properties -> new WallSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).sound(SoundType.SAND).overrideLootTable(sign.getLootTable()));
-		CeilingHangingSignBlock hangingSign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_HANGING_SIGN_ID, properties -> new CeilingHangingSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).sound(SoundType.WOOL));
-		WallHangingSignBlock wallHangingSign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_WALL_HANGING_SIGN_ID, properties -> new WallHangingSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).sound(SoundType.SCULK_SENSOR).overrideLootTable(hangingSign.getLootTable()));
+		StandingSignBlock sign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_SIGN_ID, properties -> new StandingSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SIGN).sound(BlockSoundSets.ANVIL));
+		WallSignBlock wallSign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_WALL_SIGN_ID, properties -> new WallSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).sound(BlockSoundSets.SAND).overrideLootTable(sign.getLootTable()));
+		CeilingHangingSignBlock hangingSign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_HANGING_SIGN_ID, properties -> new CeilingHangingSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).sound(BlockSoundSets.WOOL));
+		WallHangingSignBlock wallHangingSign = TerraformSignBlockHelper.registerSignBlock(CUSTOM_WALL_HANGING_SIGN_ID, properties -> new WallHangingSignBlock(customSignWoodType, properties), BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).sound(BlockSoundSets.SCULK_SENSOR).overrideLootTable(hangingSign.getLootTable()));
 
 		BlockItem signItem = new StandingAndWallBlockItem(sign, wallSign, Direction.DOWN, new Item.Properties().stacksTo(16).setId(ResourceKey.create(Registries.ITEM, CUSTOM_SIGN_ID)).useBlockDescriptionPrefix());
 		HangingSignItem hangingSignItem = new HangingSignItem(hangingSign, wallHangingSign, new Item.Properties().stacksTo(16).setId(ResourceKey.create(Registries.ITEM, CUSTOM_HANGING_SIGN_ID)).useBlockDescriptionPrefix());

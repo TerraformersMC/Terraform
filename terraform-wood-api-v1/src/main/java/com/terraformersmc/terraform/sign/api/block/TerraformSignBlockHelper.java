@@ -84,6 +84,10 @@ public class TerraformSignBlockHelper {
 	 * @return A registered WoodType ready to be used when creating a sign block
 	 */
 	public static WoodType registerDefaultWoodType(Identifier typeId) {
-		return WOOD_TYPE_CACHE.computeIfAbsent(typeId, id -> WoodTypeBuilder.copyOf(WoodType.OAK).register(id, BlockSetTypeBuilder.copyOf(BlockSetType.OAK).register(id)));
+		return WOOD_TYPE_CACHE.computeIfAbsent(
+			typeId,
+			id -> WoodTypeBuilder.copyOf(WoodType.OAK)
+				.build(id, BlockSetTypeBuilder.copyOf(BlockSetType.DEFAULT_WOOD).build())
+		);
 	}
 }

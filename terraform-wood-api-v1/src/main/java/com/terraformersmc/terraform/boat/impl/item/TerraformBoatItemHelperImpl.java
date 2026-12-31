@@ -2,8 +2,10 @@ package com.terraformersmc.terraform.boat.impl.item;
 
 import com.terraformersmc.terraform.boat.impl.data.TerraformBoatDataImpl;
 import net.minecraft.core.Registry;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.core.dispenser.PlaceBoatDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.DispenseBehaviors;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
@@ -19,6 +21,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.DispenserBlock;
+
+import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -60,12 +64,18 @@ public final class TerraformBoatItemHelperImpl {
 	private static <T extends AbstractBoat> BoatItem registerBoat(Identifier id, ResourceKey<Item> itemKey, ResourceKey<EntityType<?>> entityTypeKey, Item.Properties properties, Function<Supplier<Item>, EntityType.EntityFactory<T>> factory, BiConsumer<Identifier, EntityType<T>> registry) {
 		DelayedItemSupplier itemSupplier = new DelayedItemSupplier();
 		EntityType<T> entityType = registerEntityType(entityTypeKey, createEntityTypeBuilder(factory.apply(itemSupplier)));
-		BoatItem item = Registry.register(BuiltInRegistries.ITEM, itemKey, new BoatItem(entityType, properties.setId(itemKey)));
+		BoatItem item = Registry.register(
+			BuiltInRegistries.ITEM, itemKey,
+			new BoatItem(
+				properties
+					.setId(itemKey)
+					.spawns(entityType)
+					.dispensed(DispenseBehaviorIds.BOAT)
+			)
+		);
 		itemSupplier.set(item);
 
 		registry.accept(id, entityType);
-		registerBoatDispenseItemBehavior(item, entityType);
-
 		return item;
 	}
 
@@ -92,8 +102,16 @@ public final class TerraformBoatItemHelperImpl {
 		}
 	}
 
+	/**
+	 * @deprecated As of Minecraft 26.4, dispenser behavior is defined through the
+	 * {@code minecraft:dispense_behavior} data component.
+	 * See <a href="https://www.minecraft.net/de-de/article/minecraft-java-edition-26-4#:~:text=water%20in%20front%20of%20the%20Dispenser-,The%20entity%20type%20is%20determined%20by%20the%20minecraft%3Aentity_data%20component%20of%20the%20item,-%2C%20and%20needs%20to%20be%20a%20Boat">changelog 26.4</a>
+	 * <p/>
+	 * This method does nothing!
+	 */
+	@Deprecated(since = "20.0.0-alpha.1", forRemoval = true)
 	public static void registerBoatDispenseItemBehavior(ItemLike item, EntityType<? extends AbstractBoat> boatEntity) {
-		DispenserBlock.registerBehavior(item, new BoatDispenseItemBehavior(boatEntity));
+		//DispenserBlock.registerBehavior(item, new BoatDispenseItemBehavior(boatEntity));
 	}
 
 

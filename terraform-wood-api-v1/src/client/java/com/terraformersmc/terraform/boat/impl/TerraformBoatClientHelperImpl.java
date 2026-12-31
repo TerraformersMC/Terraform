@@ -2,6 +2,7 @@ package com.terraformersmc.terraform.boat.impl;
 
 import com.terraformersmc.terraform.boat.impl.data.TerraformBoatDataImpl;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.model.object.boat.RaftModel;
@@ -21,7 +22,11 @@ public final class TerraformBoatClientHelperImpl {
 
 	private static <T extends Entity> void registerEntityRenderer(EntityType<? extends T> entityType, ModelLayerLocation modelLayer, ModelLayerRegistry.TexturedLayerDefinitionProvider texturedModelDataProvider, EntityRendererProvider<T> entityRendererFactory) {
 		ModelLayerRegistry.registerModelLayer(modelLayer, texturedModelDataProvider);
-		EntityRenderers.register(entityType, entityRendererFactory);
+		EntityRenderers.register(
+			BuiltInClientRegistries.ENTITY_RENDERER,
+			entityType,
+			entityRendererFactory
+		);
 	}
 
 	public static void registerModelLayers(Identifier id) {
